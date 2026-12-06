@@ -48,6 +48,26 @@ Keep the final six files below roughly 4 MB combined and update `INVITE.photos`.
 
 The bundled demo photographs are locally stored Unsplash sample images used only for visual preview. Replace them with licensed or personally provided wedding photography before publication. Add the final photographer credit to the closing section or venue information when required.
 
+## Typography
+
+Display, Arabic, Urdu and Devanagari fonts are bundled locally in `assets/fonts/` and do not require Google Fonts requests. Urdu uses Nastaliq-safe line heights; Hindi uses Noto Serif Devanagari. Long couple names use fit-text sizing to avoid screen-edge clipping.
+
+## Mobile behavior
+
+The initial loader waits only for the hero photo and fonts (with a short font timeout), not the full gallery or audio. On touch/narrow devices, continuous parallax and decorative loops are reduced, carousel cards use compact spacing, the hero can grow vertically instead of clipping, and audio controls stay together above the safe-area inset. Music playback is attempted from the invitation-opening gesture to improve mobile browser gesture handling; if the browser blocks it, use the visible play control.
+
+## Personalised invitations and RSVP
+
+Add `?to=Guest%20Name` to the invitation URL to show “Dear Guest Name”. Use `?lang=en`, `?lang=ur`, or `?lang=hi` to override the language.
+
+Configure `INVITE.contact.whatsapp` with the family's international WhatsApp number without `+` or separators. RSVP choices open WhatsApp with the guest name and attendance choice. This is frontend-only and sends no data until the guest presses a WhatsApp button.
+
+Open `tools/make-links.html` to generate and copy personalised links for a list of guest names.
+
+## Demo background music
+
+The invitation includes `assets/music/wedding-demo-6min.mp3`, an original synthesized six-minute demo track. It starts only after the guest opens the invitation and loops while the page remains open. The player has a native loop plus an `ended` event fallback, so it restarts reliably after completion. Use the fixed **Mute/Unmute**, **Play/Pause**, and volume controls in the lower-right corner. Set `INVITE.music.mode` to `"none"` to disable music, `"file"` for the local track, or `"youtube"` for an external song link.
+
 ## Accessibility and performance
 
 - The invitation remains readable without animation or JavaScript.

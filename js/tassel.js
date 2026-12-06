@@ -11,6 +11,7 @@ function initTassel() {
     if (revealed) return;
     revealed = true;
     scrollBody.classList.add("unrolled");
+    navigator.vibrate?.(10);
     if (hint) hint.hidden = true;
     window.startPetals?.();
     window.burstConfetti?.();

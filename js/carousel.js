@@ -35,13 +35,14 @@ class Carousel3D {
     return d;
   }
   update() {
+    const compact = window.matchMedia("(max-width: 600px)").matches;
     this.cards.forEach((card, i) => {
       const d = this.offset(i);
       card.classList.toggle("is-active", d === 0);
       card.setAttribute("aria-hidden", d === 0 ? "false":"true");
       card.tabIndex = d === 0 ? 0 : -1;
       if (d === 0) card.style.cssText = "transform:translateX(0) translateZ(0) scale(1) rotateY(0);opacity:1;pointer-events:auto;";
-      else if (Math.abs(d) === 1) card.style.cssText = `transform:translateX(${d * 62}%) translateZ(-120px) scale(.86) rotateY(${-d * 32}deg);opacity:.7;pointer-events:auto;`;
+      else if (Math.abs(d) === 1) card.style.cssText = `transform:translateX(${d * (compact ? 92 : 62)}%) translateZ(-120px) scale(${compact ? .82 : .86}) rotateY(${-d * (compact ? 20 : 32)}deg);opacity:${compact ? .45 : .7};pointer-events:auto;`;
       else card.style.cssText = "transform:translateZ(-300px) scale(.7);opacity:0;pointer-events:none;";
     });
     this.onChange(this.index);

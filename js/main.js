@@ -1,20 +1,31 @@
 function render() {
-  const strings = STRINGS[INVITE.language] || STRINGS.en;
-  document.documentElement.lang = INVITE.language;
-  document.documentElement.dir = INVITE.language === "ur" ? "rtl" : "ltr";
+  const query = new URLSearchParams(window.location.search);
+  const languageParam = ["en","ur","hi"].includes(query.get("lang")) ? query.get("lang") : INVITE.language;
+  const guestName = sanitizeGuestName(query.get("to"));
+  const strings = STRINGS[languageParam] || STRINGS.en;
+  document.documentElement.lang = languageParam;
+  document.documentElement.dir = languageParam === "ur" ? "rtl" : "ltr";
   document.documentElement.dataset.theme = ["rose-wine","emerald-gold","ivory-sage"].includes(INVITE.theme) ? INVITE.theme : "rose-wine";
-  if (navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 2) document.documentElement.dataset.power = "low";
+  const isMobile = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
+  if (isMobile) document.documentElement.dataset.device = "mobile";
+  if (isMobile || navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 2) document.documentElement.dataset.power = "low";
 
   document.querySelector("#hero").innerHTML = `
     <div class="arch-frame reveal"><img class="arch-photo" src="${INVITE.photos[0]?.src||"assets/photos/placeholder.svg"}" alt="Wedding couple portrait" width="300" height="260" loading="eager" decoding="async"></div>
-    <p class="bismillah reveal" lang="ar" dir="rtl"></p><p class="formal-intro reveal"></p><p class="blessing reveal"></p>
+    <p class="guest-greeting reveal" hidden></p><p class="bismillah reveal" lang="ar" dir="rtl"></p><p class="formal-intro reveal"></p><p class="blessing reveal"></p>
     <div class="couple-names"><span id="gname"></span><span class="ampersand">&amp;</span><span id="bname"></span></div>
     <p class="family-name reveal" id="gparents"></p><p class="family-name reveal" id="bparents"></p>
     <p class="invite-line reveal"></p><button class="down-arrow" aria-label="Scroll down" onclick="document.querySelector('#save-date').scrollIntoView()">&#8595;</button>`;
   document.querySelector("#hero .bismillah").textContent = INVITE.bismillahText;
+  if (guestName) {
+    const greeting = document.querySelector("#hero .guest-greeting");
+    greeting.textContent = `${strings.dear} ${guestName}`;
+    greeting.hidden = false;
+  }
   document.querySelector("#hero .formal-intro").textContent = INVITE.formalIntro;
   document.querySelector("#hero .blessing").textContent = INVITE.blessingLine;
   document.querySelector("#hero .invite-line").textContent = INVITE.inviteLine;
+  document.querySelector("#hero .ampersand").textContent = "\u00a0&\u00a0";
   document.querySelector("#gparents").textContent = `${INVITE.couple.groom.fatherName} ${INVITE.couple.groom.motherName}`;
   document.querySelector("#bparents").textContent = `${INVITE.couple.bride.fatherName} ${INVITE.couple.bride.motherName}`;
   document.querySelector(".arch-photo").addEventListener("error", (event) => { event.currentTarget.src = "assets/photos/placeholder.svg"; });
@@ -24,7 +35,7 @@ function render() {
     <div class="section-shell"><h2 id="save-date-heading" class="reveal"></h2>
       <div class="saved-scroll"><div class="gold-rod"></div>
       <div class="tassel-wrap"><div class="tassel-cord"></div><button id="tassel" class="tassel-head" role="button" aria-label="Pull to reveal date">&#10022;</button></div>
-      <p class="pull-hint">Pull the tassel</p><div class="scroll-body"><p>We are getting married</p><p class="date-value"></p><p class="weekday-value"></p><p class="time-value"></p><p class="venue-value"></p><p class="save-dress"></p></div></div>
+      <p class="pull-hint">Pull the tassel</p><div class="scroll-body mat-paper"><p>We are getting married</p><p class="date-value"></p><p class="weekday-value"></p><p class="time-value"></p><p class="venue-value"></p><p class="save-dress"></p></div></div>
       <div class="countdown date-grid"><div class="date-box"><strong>00</strong><span>Days</span></div><div class="date-box"><strong>00</strong><span>Hrs</span></div><div class="date-box"><strong>00</strong><span>Min</span></div><div class="date-box"><strong>00</strong><span>Sec</span></div></div>
       <a class="site-button" id="google-calendar" target="_blank" rel="noopener noreferrer"></a>
       <button class="site-button" id="ics-download"></button></div>`;
@@ -41,13 +52,17 @@ function render() {
   renderStory(strings);
   renderReception(strings);
   renderLocation(strings);
+  renderRsvp(strings, guestName);
   renderClosing(strings);
-  initScrollReveal();initLoader();initBook();initTassel();initCountdown();initParallax();initAudio();
+  document.querySelectorAll(".section-shell h2").forEach((heading) => heading.classList.add("mat-gold", "emboss"));
+  initScrollReveal();initScrollProgress();initLoader();initBook();initTassel();initCountdown();initLighting();initParallax();initAudio();
   document.querySelectorAll(".reveal").forEach((element)=>element.classList.add("reveal"));
   document.addEventListener("invite:opened",async()=>{
     await typeText(document.querySelector("#gname"),INVITE.couple.groom.name,100);
+    fitText(document.querySelector("#gname"), 20);
     await new Promise((resolve)=>setTimeout(resolve,300));
     await typeText(document.querySelector("#bname"),INVITE.couple.bride.name,100);
+    fitText(document.querySelector("#bname"), 20);
   });
   initGarland();
 }
@@ -62,6 +77,7 @@ function renderFestivities(strings) {
     container:section.querySelector(".carousel"),items,loop:true,
     renderItem:(item)=>{
       const card=document.createElement("article");
+      card.className="mat-paper";
       card.innerHTML='<div class="event-icon" aria-hidden="true"></div><h3></h3><p class="event-description"></p><p></p><p></p><p></p><div class="dress-row"><span class="swatch"></span><span></span></div>';
       card.querySelector(".event-icon").textContent=item.icon==="arch"?"✦":"❀";
       card.querySelector("h3").textContent=item.name||"";const p=card.querySelectorAll("p");
@@ -128,7 +144,7 @@ function renderStory(strings) {
 
 function renderReception(strings) {
   const section=document.querySelector("#reception");
-  section.innerHTML=`<div class="section-shell"><div class="reception-card reveal"><h2 id="reception-heading"></h2><p class="walima-date"></p><p class="walima-time"></p><p class="walima-place"></p><p class="walima-dress"></p><p class="walima-menu"></p><span class="flower-bloom" aria-hidden="true">❀</span></div></div>`;
+  section.innerHTML=`<div class="section-shell"><div class="reception-card mat-velvet reactive-card reveal"><h2 id="reception-heading"></h2><p class="walima-date"></p><p class="walima-time"></p><p class="walima-place"></p><p class="walima-dress"></p><p class="walima-menu"></p><span class="flower-bloom" aria-hidden="true">❀</span></div></div>`;
   section.querySelector("h2").textContent=strings.reception;
   const walima=INVITE.walima||{};
   section.querySelector(".walima-date").textContent=walima.dateLabel||"";section.querySelector(".walima-time").textContent=walima.timeLabel||"";
@@ -137,7 +153,9 @@ function renderReception(strings) {
   const flower=section.querySelector(".flower-bloom");
   if("IntersectionObserver" in window){const observer=new IntersectionObserver((entries)=>{if(entries[0].isIntersecting){flower.classList.add("in");observer.disconnect();}},{threshold:.3});observer.observe(flower);}
   else flower.classList.add("in");
-  for(let i=0;i<10;i+=1){const sparkle=document.createElement("i");sparkle.className="sparkle";sparkle.style.left=`${10+i*8}%`;sparkle.style.top=`${15+(i%3)*22}%`;sparkle.style.animationDelay=`${i*.12}s`;section.querySelector(".reception-card").appendChild(sparkle);}
+  if(document.documentElement.dataset.device!=="mobile"){
+    for(let i=0;i<10;i+=1){const sparkle=document.createElement("i");sparkle.className="sparkle";sparkle.style.left=`${10+i*8}%`;sparkle.style.top=`${15+(i%3)*22}%`;sparkle.style.animationDelay=`${i*.12}s`;section.querySelector(".reception-card").appendChild(sparkle);}
+  }
 }
 
 function renderLocation(strings) {
@@ -163,6 +181,81 @@ async function copyAddress(text,toast,message) {
   toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1600);
 }
 
+function sanitizeGuestName(value) {
+  if (typeof value !== "string") return "";
+  return value
+    .normalize("NFKC")
+    .replace(/[\u0000-\u001F\u007F-\u009F]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 40);
+}
+
+function renderRsvp(strings, guestName) {
+  const section = document.querySelector("#rsvp");
+  section.innerHTML = `
+    <div class="section-shell rsvp-shell">
+      <h2 id="rsvp-heading" class="reveal mat-gold emboss"></h2>
+      <p class="rsvp-intro reveal"></p>
+      <div class="guest-stepper reveal">
+        <span class="guest-count-label"></span>
+        <button type="button" class="stepper-button decrease" aria-label=""></button>
+        <output class="guest-count" aria-live="polite">1</output>
+        <button type="button" class="stepper-button increase" aria-label=""></button>
+      </div>
+      <div class="rsvp-actions reveal">
+        <button type="button" class="site-button rsvp-attending"></button>
+        <button type="button" class="site-button rsvp-decline"></button>
+      </div>
+      <p class="rsvp-status" role="status" aria-live="polite"></p>
+    </div>`;
+  section.querySelector("h2").textContent = strings.rsvp;
+  section.querySelector(".rsvp-intro").textContent = strings.rsvpIntro;
+  section.querySelector(".guest-count-label").textContent = strings.guestCount;
+  const decrease = section.querySelector(".decrease");
+  const increase = section.querySelector(".increase");
+  decrease.textContent = "\u2212";
+  increase.textContent = "+";
+  decrease.setAttribute("aria-label", strings.decrease);
+  increase.setAttribute("aria-label", strings.increase);
+  const output = section.querySelector(".guest-count");
+  let guests = 1;
+  decrease.addEventListener("click", () => {
+    guests = Math.max(1, guests - 1);
+    output.value = String(guests);
+  });
+  increase.addEventListener("click", () => {
+    guests = Math.min(10, guests + 1);
+    output.value = String(guests);
+  });
+
+  const attending = section.querySelector(".rsvp-attending");
+  const decline = section.querySelector(".rsvp-decline");
+  attending.textContent = strings.attending;
+  decline.textContent = strings.decline;
+  attending.addEventListener("click", () => openRsvp("attending", strings.attending, guests, output));
+  decline.addEventListener("click", () => openRsvp("decline", strings.decline, guests, output));
+  output.value = "1";
+
+  function openRsvp(choice, label) {
+    const count = Number(output.value || "1");
+    const name = guestName || "Guest";
+    const message = [
+      `RSVP for ${INVITE.couple.groom.name} & ${INVITE.couple.bride.name}`,
+      `Guest: ${name}`,
+      `Response: ${label}`,
+      `Number of guests: ${choice === "decline" ? 0 : count}`
+    ].join("\n");
+    const whatsapp = String(INVITE.contact?.whatsapp || "").replace(/\D/g, "");
+    if (!whatsapp) {
+      section.querySelector(".rsvp-status").textContent = "WhatsApp number not configured.";
+      return;
+    }
+    const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+}
+
 function renderClosing(strings) {
   const section=document.querySelector("#closing");
   section.innerHTML=`<div class="closing-block section-shell"><svg class="closing-ornament reveal" viewBox="0 0 64 64" aria-hidden="true"><path d="M38 12a20 20 0 1 0 14 31A24 24 0 1 1 38 12z" fill="currentColor"/><path d="M48 19l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg><h2 id="closing-heading" class="reveal"></h2><p class="reveal dua-line"></p><p class="reveal thanks-line"></p><p class="reveal closing-line"></p><p class="reveal family-line"></p><button class="site-button back-top">Back to top</button><p class="developer-credit reveal"></p></div>`;
@@ -173,8 +266,21 @@ function renderClosing(strings) {
 }
 
 function initGarland() {
+  if (document.documentElement.dataset.device === "mobile") return;
   const garland=document.createElement("div");garland.className="garland";garland.setAttribute("aria-hidden","true");
   for(let i=0;i<9;i+=1){const string=document.createElement("i");string.className="garland-string";garland.appendChild(string);}document.body.appendChild(garland);
+}
+
+function fitText(element, maxCharacters = 20) {
+  if (!element) return;
+  const textLength = (element.getAttribute("aria-label") || element.textContent || "").trim().length;
+  if (textLength <= maxCharacters) {
+    element.style.fontSize = "";
+    return;
+  }
+  const ratio = Math.max(.62, maxCharacters / textLength);
+  element.style.fontSize = `clamp(1rem,${Math.round(7 * ratio)}vw,${Math.round(2.3 * ratio)}rem)`;
+  element.style.letterSpacing = "0";
 }
 
 function validateInvite() {
@@ -188,3 +294,22 @@ function validateInvite() {
 }
 
 document.addEventListener("DOMContentLoaded", () => { validateInvite(); render(); });
+
+function burstTapSparkles(event) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const target = event.target.closest("button,a");
+  if (!target || !target.classList.contains("site-button")) return;
+  for (let i = 0; i < 6; i += 1) {
+    const sparkle = document.createElement("i");
+    sparkle.className = "tap-sparkle";
+    const angle = (Math.PI * 2 * i) / 6;
+    const distance = 18 + (i % 2) * 8;
+    sparkle.style.left = `${event.clientX + 2}px`;
+    sparkle.style.top = `${event.clientY + 2}px`;
+    sparkle.style.setProperty("--spark-x", `${Math.cos(angle) * distance}px`);
+    sparkle.style.setProperty("--spark-y", `${Math.sin(angle) * distance}px`);
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 520);
+  }
+}
+document.addEventListener("pointerdown", burstTapSparkles);

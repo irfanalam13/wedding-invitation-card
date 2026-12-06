@@ -14,14 +14,11 @@ function initLoader() {
   const bar = loader.querySelector(".loader-progress span");
   const progress = loader.querySelector(".loader-progress");
   let complete = false;
-  const assets = [
-    ...INVITE.photos.map((photo) => photo.src),
-    "assets/photos/placeholder.svg",
-    "assets/icons/favicon.svg",
-    INVITE.music && INVITE.music.src
-  ].filter(Boolean);
-  const flowerAssets = ["assets/flowers/rose.svg", "assets/flowers/marigold.svg"];
-  const tasks = [document.fonts.ready, ...assets.map(loadImage), ...flowerAssets.map(loadOptional)];
+  const heroPhoto = INVITE.photos?.[0]?.src;
+  const tasks = [
+    Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1800))]),
+    heroPhoto ? loadImage(heroPhoto) : Promise.resolve()
+  ];
   let done = 0;
   const update = () => {
     done += 1;
@@ -61,7 +58,4 @@ function loadImage(src) {
     image.onerror = () => resolve();
     image.src = src;
   });
-}
-function loadOptional(src) {
-  return fetch(src, { method:"HEAD" }).then((response) => response.ok).catch(() => false);
 }

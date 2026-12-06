@@ -1,5 +1,6 @@
 function initParallax() {
   const lowPower = document.documentElement.dataset.power === "low";
+  if (document.documentElement.dataset.device === "mobile") return;
   const layer = document.createElement("div");
   layer.className = "parallax-layer"; layer.setAttribute("aria-hidden","true");
   [0.2,0.4,0.6].forEach((speed, groupIndex) => {
@@ -32,17 +33,27 @@ function initParallax() {
 }
 
 function startPetals() {
+  if (document.documentElement.dataset.device === "mobile") return;
   if (window.__petalRun) return;
   window.__petalRun = true;
   let field = document.querySelector(".petal-field");
   if (!field) { field=document.createElement("div");field.className="petal-field";document.body.appendChild(field); }
   const low = document.documentElement.dataset.power === "low";
-  for(let i=0;i<(low?8:20);i+=1) {
-    const petal=document.createElement("i");petal.className="petal";
-    petal.style.left=`${Math.random()*100}%`;
-    petal.style.animation=`petalFall ${5+Math.random()*4}s linear ${Math.random()*1}s forwards`;
-    petal.style.transform=`rotate(${Math.random()*360}deg)`;
-    field.appendChild(petal);
+  const limit = low ? 15 : 30;
+  for(let i=0;i<Math.min(low?8:20,limit);i+=1) {
+    const outer=document.createElement("i");
+    const inner=document.createElement("i");
+    const sizes=["small","medium","large"];
+    const colors=["blush","rose","ivory"];
+    outer.className="petal-outer";
+    inner.className=`petal-inner petal-${sizes[i%3]} petal-${colors[i%3]}`;
+    outer.style.setProperty("--petal-left",`${Math.random()*100}%`);
+    outer.style.setProperty("--petal-duration",`${5+Math.random()*4}s`);
+    outer.style.setProperty("--petal-delay",`${Math.random()}s`);
+    outer.style.setProperty("--petal-drift",`${(Math.random()*160-80).toFixed(0)}px`);
+    outer.style.setProperty("--petal-sway",`${2+Math.random()*2}s`);
+    outer.appendChild(inner);
+    field.appendChild(outer);
   }
   setTimeout(() => {field.replaceChildren();window.__petalRun=false;},9000);
 }
@@ -50,7 +61,8 @@ function startPetals() {
 function burstConfetti() {
   let field=document.querySelector(".confetti-field");
   if(!field){field=document.createElement("div");field.className="confetti-field";document.body.appendChild(field);}
-  for(let i=0;i<40;i+=1){
+  const low=document.documentElement.dataset.power==="low";
+  for(let i=0;i<(low?15:30);i+=1){
     const piece=document.createElement("i");piece.className="confetti";
     piece.style.left=`${45+Math.random()*10}%`;piece.style.top="35%";
     piece.style.background=i%2?"var(--gold)": "var(--blush)";

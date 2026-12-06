@@ -1,0 +1,62 @@
+:root {
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --dur-xs:150ms;
+  --dur-s:250ms;
+  --dur-m:500ms;
+  --dur-l:900ms;
+  --dur-xl:1400ms;
+}
+
+.book.anticipating { animation:bookAnticipate var(--dur-s) var(--ease-in-out) both; }
+.book.opening { animation:none; }
+.scroll-body.unrolled { animation:scrollSettle var(--dur-l) var(--ease-out) both; }
+.tap-sparkle {
+  position:absolute;width:7px;height:7px;border-radius:50%;
+  background:var(--gold);pointer-events:none;z-index:1400;
+  animation:tapSparkle 500ms var(--ease-out) forwards;
+}
+.petal-outer {
+  position:absolute;top:-40px;left:var(--petal-left);
+  animation:petalFall var(--petal-duration) linear var(--petal-delay) forwards;
+}
+.petal-inner {
+  display:block;width:var(--petal-size);height:calc(var(--petal-size) * 1.55);
+  border-radius:80% 20% 80% 20%;background:var(--petal-color);
+  animation:petalSway var(--petal-sway) var(--ease-in-out) infinite alternate;
+  box-shadow:0 2px 5px rgba(74,42,48,.08);
+}
+.petal-small { --petal-size:7px; }
+.petal-medium { --petal-size:11px; }
+.petal-large { --petal-size:15px; }
+.petal-blush { --petal-color:#dfaaa9; }
+.petal-rose { --petal-color:#b96a78; }
+.petal-ivory { --petal-color:#fff8e8; }
+
+@keyframes bookAnticipate {
+  0%{transform:translateY(-6px) scale(1)}
+  55%{transform:translateY(2px) scale(.98)}
+  100%{transform:translateY(-6px) scale(1)}
+}
+@keyframes scrollSettle {
+  0%{transform:scaleY(0)}
+  70%{transform:scaleY(1.025)}
+  100%{transform:scaleY(1)}
+}
+@keyframes tapSparkle {
+  0%{transform:translate(0,0) scale(.4) rotate(0);opacity:1}
+  100%{transform:translate(var(--spark-x),var(--spark-y)) scale(0) rotate(180deg);opacity:0}
+}
+@keyframes petalFall {
+  0%{transform:translate3d(0,-20px,0)}
+  100%{transform:translate3d(var(--petal-drift),105vh,0) rotateZ(360deg)}
+}
+@keyframes petalSway {
+  0%{transform:translateX(-16px) rotateX(20deg) rotateY(-25deg) rotateZ(-15deg)}
+  100%{transform:translateX(18px) rotateX(140deg) rotateY(35deg) rotateZ(35deg)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .tap-sparkle { display:none; }
+  .petal-outer { animation-duration:.01ms;animation-iteration-count:1; }
+  .petal-inner { animation:none; }
+}

@@ -1,0 +1,34 @@
+@media (max-width:700px), (pointer:coarse) {
+  html,body { max-width:100%;overflow-x:clip; }
+  #hero { overflow:visible; }
+  .scene { width:min(66vw,240px); }
+  .book-cover .cover-names { max-width:calc(100% - 1.5rem);font-size:clamp(1.05rem,5.2vw,1.65rem);letter-spacing:.03em; }
+  .book,.envelope,.tap-hint,.down-arrow { animation:none!important; }
+  .parallax-layer { display:none; }
+  .parallax-rose,.garland-string,.flower-bloom,.sparkle,.route,.pin,.carousel-card.is-active .event-icon {
+    animation:none!important;
+  }
+  .arch-photo { animation:none; }
+  .mat-velvet::after { animation:none; }
+  .mat-gold { animation:none; }
+  .reception-card { box-shadow:0 10px 24px rgba(74,42,48,.12); }
+  .lightbox { padding:calc(3.75rem + env(safe-area-inset-top)) .75rem calc(1rem + env(safe-area-inset-bottom)); }
+  .lightbox img { max-width:min(100%,600px);max-height:calc(100svh - 6rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .audio-controls { bottom:max(.5rem,env(safe-area-inset-bottom)); }
+  .toast { bottom:calc(4.5rem + env(safe-area-inset-bottom)); }
+  .petal,.petal-inner { animation:none!important; }
+}
+
+@media (max-width:360px) {
+  .audio-controls { gap:.25rem;padding:.25rem; }
+  .music-volume { min-width:46px;width:62px; }
+  .carousel { height:330px; }
+  .carousel-card { inset-inline:5%;padding:.7rem; }
+  .event-description { min-height:2.2em; }
+  .date-box span { font-size:.62rem; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .book,.envelope { animation:none!important; }
+  .parallax-layer { display:none; }
+}

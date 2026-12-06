@@ -11,7 +11,7 @@
   place-items:center; background:radial-gradient(circle,var(--ivory),var(--blush));
   perspective:1200px; transition:opacity .9s,transform .9s;
 }
-.scene { width:min(62vw,260px); aspect-ratio:5/7; transform-style:preserve-3d; }
+.scene { width:min(62vw,260px); aspect-ratio:5/7; transform-style:preserve-3d; transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform 180ms linear; }
 .book { position:relative; width:100%; height:100%; transform-style:preserve-3d; animation:floatBook 3s ease-in-out infinite; }
 .book-cover,.book-pages,.book-back { position:absolute; inset:0; border-radius:8px 14px 14px 8px; }
 .book-back { background:var(--wine); box-shadow:var(--shadow); }
@@ -39,3 +39,71 @@
 @keyframes hintPulse { 50%{opacity:.45} }
 @keyframes loaderPulse { 50%{opacity:.45;transform:scale(.94)} }
 @media (max-height:640px) { .scene{width:min(56vw,210px)} .tap-hint{bottom:.7rem} }
+
+.envelope {
+  position:relative;width:min(86vw,390px);aspect-ratio:1.35/1;padding:0;border:0;
+  background:transparent;perspective:1200px;transform-style:preserve-3d;
+  cursor:pointer;animation:floatBook 3s ease-in-out infinite;
+}
+.envelope-back,.envelope-pocket,.envelope-flap,.invitation-card,.wax-seal,.seal-hint {
+  position:absolute;
+}
+.envelope-back {
+  inset:12% 0 8%;border-radius:8px;background:linear-gradient(145deg,#fffaf1,var(--blush));
+  border:1px solid rgba(201,162,75,.65);box-shadow:0 24px 48px rgba(74,42,48,.18);
+  transform:translateZ(-14px);
+}
+.envelope-lining {
+  position:absolute;inset:12% 0 8%;border-radius:8px;
+  background:
+    linear-gradient(45deg,transparent 47%,rgba(201,162,75,.18) 48%,rgba(201,162,75,.18) 52%,transparent 53%) 0 0/28px 28px,
+    linear-gradient(-45deg,transparent 47%,rgba(201,162,75,.12) 48%,rgba(201,162,75,.12) 52%,transparent 53%) 0 0/28px 28px,
+    var(--ivory);clip-path:polygon(0 0,50% 58%,100% 0);
+  transform:translateZ(-8px);
+}
+.envelope-pocket {
+  inset:28% 0 8%;z-index:3;border-radius:0 0 8px 8px;
+  background:linear-gradient(145deg,#fffdf8,var(--ivory));
+  clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+  border-bottom:1px solid rgba(201,162,75,.5);
+}
+.envelope-flap {
+  z-index:5;left:0;right:0;top:12%;height:52%;
+  transform-origin:top center;transform:rotateX(0deg);transform-style:preserve-3d;
+  background:linear-gradient(145deg,#fffaf1,#f1dfd4);
+  clip-path:polygon(0 0,50% 88%,100% 0);
+  filter:drop-shadow(0 5px 5px rgba(74,42,48,.10));transition:transform 700ms cubic-bezier(.22,1,.36,1);
+}
+.envelope-flap.open { transform:rotateX(-180deg); }
+.invitation-card {
+  z-index:2;left:8%;right:8%;top:18%;height:72%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1px solid var(--gold);border-radius:6px;
+  background:var(--ivory);color:var(--wine);
+  box-shadow:0 10px 30px rgba(74,42,48,.12);
+  transform:translateY(10%) scale(.92);transition:transform 900ms cubic-bezier(.22,1,.36,1),opacity 600ms;
+}
+.invitation-card strong { font-family:var(--font-head);font-size:clamp(1.35rem,7vw,2.15rem);line-height:1.25; }
+.card-monogram { display:grid;place-items:center;width:58px;height:58px;margin-bottom:.7rem;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-family:var(--font-head);font-size:1.25rem; }
+.invitation-card.slide { transform:translateY(-78%) scale(1.65);opacity:0; }
+.wax-seal {
+  z-index:8;width:86px;height:86px;left:50%;top:48%;
+  transform:translate(-50%,-50%) translateZ(20px);border-radius:46% 54% 48% 52%;
+  background:radial-gradient(circle at 35% 28%,#b64d5f,#811f31 58%,#51111d);
+  box-shadow:0 8px 16px rgba(74,42,48,.28),inset 0 0 0 7px rgba(255,255,255,.08);
+  transition:transform 500ms cubic-bezier(.22,1,.36,1),opacity 500ms;
+}
+.wax-half { position:absolute;inset:0;border-radius:inherit;overflow:hidden;transition:transform 500ms cubic-bezier(.22,1,.36,1),opacity 500ms; }
+.wax-left { clip-path:polygon(0 0,50% 0,50% 100%,0 100%); }
+.wax-right { clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%); }
+.seal-mark { position:absolute;inset:0;display:grid;place-items:center;color:#e2c579;font-family:var(--font-head);font-size:1.45rem;text-shadow:1px 1px rgba(62,6,15,.8); }
+.wax-seal.breaking { opacity:.75; }
+.wax-seal.breaking .wax-left { transform:translate(-18px,8px) rotate(-14deg); }
+.wax-seal.breaking .wax-right { transform:translate(18px,8px) rotate(14deg); }
+.wax-seal.breaking .seal-mark { opacity:0; }
+.seal-hint { z-index:9;left:0;right:0;bottom:-1.7rem;color:var(--wine);font-weight:600;animation:hintPulse 1.8s ease-in-out infinite; }
+@media (max-height:640px) { .envelope{width:min(78vw,330px)} }
+@media (prefers-reduced-motion:reduce) {
+  .envelope { animation:none; }
+  .envelope-flap,.invitation-card,.wax-seal { transition-duration:.01ms; }
+}

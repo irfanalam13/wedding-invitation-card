@@ -1,6 +1,7 @@
 const INVITE = Object.freeze({
   language: "en",
   theme: "rose-wine",
+  opening: "book",
   developedBy: "Irfan Alam bin Nesarul Haque",
   monogram: "AZ",
   formalIntro: "We request the honour of your presence",
@@ -8,6 +9,10 @@ const INVITE = Object.freeze({
   transport: "Complimentary guest shuttles depart from the Grand Hotel lobby at 3:45 PM.",
   accommodation: "Guest rooms are available at The Grand Hotel; quote “Ayaan & Zara” when booking.",
   mealNote: "A celebratory vegetarian and halal menu will be served.",
+  contact: {
+    whatsapp: "9779800000000",
+    name: "Ayaan & Zara Family"
+  },
   bismillahText: "بسم الله الرحمن الرحيم",
   blessingLine: "Together with their families",
   inviteLine: "joyfully invite you to celebrate their marriage",
@@ -40,11 +45,14 @@ const INVITE = Object.freeze({
     { src:"assets/photos/photo-5.webp", caption:"With our favourite people", alt:"Wedding guests celebrating together" },
     { src:"assets/photos/photo-6.webp", caption:"The beginning of forever", alt:"Wedding rings and elegant white flowers" }
   ],
-  music: { src:"", youtubeUrl:"", loop:true }
+  music: { mode:"file", src:"assets/music/wedding-demo-6min.mp3", youtubeUrl:"", loop:true }
 });
 
 const STRINGS = Object.freeze({
   en: {
+    dear:"Dear", rsvp:"Kindly Respond", rsvpIntro:"Please let the families know if you can join.",
+    attending:"Insha'Allah, I will attend", decline:"Sorry, I cannot attend", guestCount:"Number of guests",
+    decrease:"Decrease guest count", increase:"Increase guest count",
     tapToOpen:"Tap to open", saveTheDate:"Save the Date", addToCalendar:"Add to calendar",
     downloadIcs:"Download .ics", getDirections:"Get directions", copyAddress:"Copy address",
     copied:"Address copied", married:"The celebration has begun",
@@ -53,6 +61,9 @@ const STRINGS = Object.freeze({
     previous:"Previous", next:"Next", close:"Close", loading:"Preparing your invitation"
   },
   ur: {
+    dear:"محترم", rsvp:"جواب سے نوازیں", rsvpIntro:"برائے مہربانی بتائیں کہ آپ جشن میں شرکت کر سکیں گے۔",
+    attending:"ان شاء اللہ، میں شرکت کروں گا/گی", decline:"معذرت، میں شرکت نہیں کر سکوں گا/گی", guestCount:"مہمانوں کی تعداد",
+    decrease:"مہمان کم کریں", increase:"مہمان بڑھائیں",
     tapToOpen:"کھولنے کے لیے دبائیں", saveTheDate:"تاریخ محفوظ کریں", addToCalendar:"کیلنڈر میں شامل کریں",
     downloadIcs:"".concat(" .ics"), getDirections:"راستہ دیکھیں", copyAddress:"پتا کاپی کریں",
     copied:"پتا کاپی ہو گیا", married:"جشن شروع ہو چکا ہے",
@@ -61,6 +72,9 @@ const STRINGS = Object.freeze({
     previous:"پچھلا", next:"اگلا", close:"بند کریں", loading:"دعوت تیار ہو رہی ہے"
   },
   hi: {
+    dear:"प्रिय", rsvp:"कृपया जवाब दें", rsvpIntro:"कृपया बताएं कि आप उत्सव में शामिल हो पाएंगे।",
+    attending:"इंशाअल्लाह, मैं उपस्थित रहूँगा/रहूँगी", decline:"क्षमा करें, मैं उपस्थित नहीं रह सकूँगा/सकूँगी", guestCount:"मेहमानों की संख्या",
+    decrease:"मेहमान घटाएँ", increase:"मेहमान बढ़ाएँ",
     tapToOpen:"खोलने के लिए टैप करें", saveTheDate:"यह तारीख याद रखें", addToCalendar:"कैलेंडर में जोड़ें",
     downloadIcs:".ics डाउनलोड करें", getDirections:"दिशा-निर्देश", copyAddress:"पता कॉपी करें",
     copied:"पता कॉपी हो गया", married:"उत्सव शुरू हो चुका है",

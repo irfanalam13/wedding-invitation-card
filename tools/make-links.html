@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personalised Invitation Links</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <style>
+    main{max-width:680px;margin:auto;padding:2rem 1rem;text-align:left}
+    textarea,input{width:100%;min-height:44px;padding:.75rem;border:1px solid #c9a24b;border-radius:10px;font:inherit}
+    textarea{min-height:180px}
+    .link-row{display:grid;gap:.5rem;padding:.75rem 0;border-bottom:1px solid #e0d0c4}
+    .link-row button{justify-self:start}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Personalised Invitation Links</h1>
+    <label for="base">Invitation URL</label>
+    <input id="base" value="./">
+    <label for="names">Guest names, one per line</label>
+    <textarea id="names" placeholder="Guest One&#10;Guest Two"></textarea>
+    <button id="generate" class="site-button" type="button">Generate links</button>
+    <div id="links" aria-live="polite"></div>
+  </main>
+  <script>
+    const base=document.querySelector("#base"),names=document.querySelector("#names"),links=document.querySelector("#links");
+    document.querySelector("#generate").addEventListener("click",()=>{
+      links.textContent="";
+      names.value.split(/\n/).map((name)=>name.trim().slice(0,40)).filter(Boolean).forEach((name)=>{
+        const url=new URL(base.value,window.location.href);
+        url.searchParams.set("to",name);
+        const row=document.createElement("div");row.className="link-row";
+        const link=document.createElement("a");link.href=url.href;link.textContent=`${name}: ${url.href}`;link.target="_blank";link.rel="noopener noreferrer";
+        const copy=document.createElement("button");copy.type="button";copy.className="site-button";copy.textContent="Copy link";
+        copy.addEventListener("click",async()=>{
+          try{await navigator.clipboard.writeText(url.href);copy.textContent="Copied";}catch(error){copy.textContent="Copy unavailable";}
+        });
+        row.append(link,copy);links.appendChild(row);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -15,7 +15,12 @@ html[data-power="low"] .garland,html[data-power="low"] .parallax-group[data-spee
 .route { stroke-dasharray:12 8;stroke-dashoffset:40;animation:routeDash 3s linear infinite}
 .pin { transform-origin:70% 80%;animation:pinBounce 1.8s ease-in-out infinite}
 @keyframes roseSway {to{transform:rotate(3deg)}} @keyframes sparkle {50%{opacity:.2;transform:scale(.5) rotate(45deg)}} @keyframes routeDash {to{stroke-dashoffset:0}} @keyframes pinBounce {50%{transform:translateY(-7px)}}
-.music-button { position:fixed; z-index:700; right:max(1rem,env(safe-area-inset-right)); bottom:max(1rem,env(safe-area-inset-bottom)); min-width:44px; }
+.audio-controls { position:fixed;z-index:700;left:50%;bottom:max(.65rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.45rem;width:max-content;max-width:calc(100vw - 1rem);padding:.35rem .5rem;border:1px solid rgba(201,162,75,.65);border-radius:999px;background:rgba(255,250,244,.96);box-shadow:0 6px 22px rgba(74,42,48,.16); }
+.audio-control { display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;background:var(--wine);color:var(--ivory);cursor:pointer; }
+.audio-control svg { width:20px;height:20px; }
+.audio-control .mute-slash { opacity:0; }
+.audio-control.is-muted .mute-slash { opacity:1; }
+.music-volume { flex:1 1 78px;width:78px;min-width:54px;max-width:90px;height:44px;accent-color:var(--gold); }
 .petal { animation:petalFall 7s linear forwards; }
 @keyframes petalFall {
   0%{transform:translate3d(0,-20px,0) rotate(0)}
