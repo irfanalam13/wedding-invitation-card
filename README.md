@@ -54,7 +54,7 @@ Display, Arabic, Urdu and Devanagari fonts are bundled locally in `assets/fonts/
 
 ## Mobile behavior
 
-The initial loader waits only for the hero photo and fonts (with a short font timeout), not the full gallery or audio. On touch/narrow devices, continuous parallax and decorative loops are reduced, carousel cards use compact spacing, the hero can grow vertically instead of clipping, and audio controls stay together above the safe-area inset. Music playback is attempted from the invitation-opening gesture to improve mobile browser gesture handling; if the browser blocks it, use the visible play control.
+The initial loader waits only for the hero photo and fonts (with a short font timeout), not the full gallery or audio. On touch/narrow devices, section panels respond to scrolling with subtle 3D tilt and a bounded flower-petal fall is triggered as each section is reached; small parallax and card motions preserve depth without running a large animation loop. Carousel cards use compact spacing, the hero can grow vertically instead of clipping, and audio controls stay together above the safe-area inset. These effects honor reduced-motion preferences. Music playback is attempted from the invitation-opening gesture to improve mobile browser gesture handling; if the browser blocks it, use the visible play control.
 
 ## Personalised invitations and RSVP
 

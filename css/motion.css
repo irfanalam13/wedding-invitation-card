@@ -29,6 +29,16 @@
 .petal-small { --petal-size:7px; }
 .petal-medium { --petal-size:11px; }
 .petal-large { --petal-size:15px; }
+.petal-bloom {
+  width:20px;height:20px;border-radius:50%;
+  background:
+    radial-gradient(ellipse 32% 42% at 50% 20%,#e9b0b4 0 74%,transparent 78%),
+    radial-gradient(ellipse 32% 42% at 80% 47%,#c87888 0 74%,transparent 78%),
+    radial-gradient(ellipse 32% 42% at 68% 80%,#e9b0b4 0 74%,transparent 78%),
+    radial-gradient(ellipse 32% 42% at 32% 80%,#c87888 0 74%,transparent 78%),
+    radial-gradient(ellipse 32% 42% at 20% 47%,#e9b0b4 0 74%,transparent 78%),
+    radial-gradient(circle at 50% 52%,#e2bf68 0 10%,transparent 14%);
+}
 .petal-blush { --petal-color:#dfaaa9; }
 .petal-rose { --petal-color:#b96a78; }
 .petal-ivory { --petal-color:#fff8e8; }
