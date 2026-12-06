@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#f6dcd5"/>
+  <circle cx="300" cy="260" r="110" fill="#fffaf4" stroke="#c9a24b" stroke-width="8"/>
+  <path d="M300 170v180M210 260h180" stroke="#c9a24b" stroke-width="4"/>
+  <text x="300" y="510" text-anchor="middle" font-family="Georgia" font-size="36" fill="#6e1f2f">Wedding Photo</text>
+  <text x="300" y="555" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#4a2a30">Replace with your image</text>
+</svg>
