@@ -184,10 +184,12 @@ function sanitizeGuestName(value) {
 
 function renderClosing(strings) {
   const section=document.querySelector("#closing");
-  section.innerHTML=`<div class="closing-block section-shell"><svg class="closing-ornament reveal" viewBox="0 0 64 64" aria-hidden="true"><path d="M38 12a20 20 0 1 0 14 31A24 24 0 1 1 38 12z" fill="currentColor"/><path d="M48 19l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg><h2 id="closing-heading" class="reveal"></h2><p class="reveal dua-line"></p><p class="reveal thanks-line"></p><p class="reveal closing-line"></p><p class="reveal family-line"></p><button class="site-button back-top">Back to top</button><p class="developer-credit reveal"></p></div>`;
+  section.innerHTML=`<div class="closing-block section-shell"><svg class="closing-ornament reveal" viewBox="0 0 64 64" aria-hidden="true"><path d="M38 12a20 20 0 1 0 14 31A24 24 0 1 1 38 12z" fill="currentColor"/><path d="M48 19l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg><h2 id="closing-heading" class="reveal"></h2><p class="reveal dua-line"></p><p class="reveal thanks-line"></p><p class="reveal closing-line"></p><p class="reveal family-line"></p><button class="site-button back-top">Back to top</button><p class="developer-credit reveal"><span class="developer-label">Developed by</span><span class="developer-name"></span></p></div>`;
   section.querySelector("h2").textContent=strings.closing;section.querySelector(".dua-line").textContent="May Allah bless the couple and unite them in goodness.";
   section.querySelector(".thanks-line").textContent="Jazakallah Khair for your prayers and presence";section.querySelector(".closing-line").textContent=INVITE.closingLine||"";section.querySelector(".family-line").textContent=INVITE.familyNames||"";
-  section.querySelector(".developer-credit").textContent=INVITE.developedBy ? `Developed by ${INVITE.developedBy}` : "";
+  const developerCredit=section.querySelector(".developer-credit");
+  if(INVITE.developedBy)developerCredit.querySelector(".developer-name").textContent=INVITE.developedBy;
+  else developerCredit.hidden=true;
   section.querySelector(".back-top").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 }
 

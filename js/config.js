@@ -2,7 +2,7 @@ const INVITE = Object.freeze({
   language: "en",
   theme: "emerald-gold",
   opening: "curtain",
-  developedBy: "Irfan Alam bin Nesarul Haque",
+  developedBy: "Irfan Alam Bin Nesarul Haque",
   monogram: "WS",
   formalIntro: "We request the honour of your presence",
   contact: {

@@ -74,7 +74,9 @@
 .toast.show { transform:translate(-50%,0); opacity:1; }
 .closing-ornament { width:70px; height:70px; margin:1rem auto; color:var(--gold); }
 .closing-block { min-height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:4rem 1.2rem; }
-.developer-credit { margin:2.5rem 0 0; padding-top:1rem; width:min(260px,80%); border-top:1px solid rgba(201,162,75,.55); color:var(--ink); font-size:.72rem; letter-spacing:.04em; }
+.developer-credit { display:grid;justify-items:center;gap:.22rem;margin:2.5rem 0 0;padding-top:.9rem;width:min(310px,88%);border-top:1px solid rgba(168,138,79,.48);text-align:center; }
+.developer-label { color:var(--gold);font-family:var(--font-body);font-size:.58rem;font-weight:600;letter-spacing:.22em;line-height:1.2;text-transform:uppercase; }
+.developer-name { color:var(--wine);font-family:"Allura",var(--font-head),cursive;font-size:clamp(1.55rem,5vw,2.05rem);font-weight:400;line-height:1.15;letter-spacing:.02em;text-wrap:balance; }
 .guest-greeting { margin:.15rem 0 .35rem;font-family:var(--font-head);font-size:clamp(.95rem,3.5vw,1.2rem);color:var(--wine);font-style:italic; }
 .scratch-card {
   --heart-clip:polygon(50% 97%,44% 91%,35% 83%,25% 74%,16% 65%,8% 56%,3% 47%,1% 38%,2% 29%,6% 21%,12% 15%,20% 11%,28% 10%,36% 13%,43% 19%,50% 27%,57% 19%,64% 13%,72% 10%,80% 11%,88% 15%,94% 21%,98% 29%,99% 38%,97% 47%,92% 56%,84% 65%,75% 74%,65% 83%,56% 91%);
