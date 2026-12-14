@@ -61,10 +61,8 @@ function initCurtain(cover) {
   const strings = STRINGS[language] || STRINGS[INVITE.language] || STRINGS.en;
   cover.innerHTML = `
     <div class="curtain-stage" aria-label="Wedding invitation">
-      <div class="curtain-panel curtain-panel-left" aria-hidden="true"></div>
-      <div class="curtain-panel curtain-panel-right" aria-hidden="true"></div>
-      <img class="curtain-flower left" src="assets/flowers/edge.svg" alt="" aria-hidden="true">
-      <img class="curtain-flower right" src="assets/flowers/edge.svg" alt="" aria-hidden="true">
+      <img class="curtain-panel curtain-panel-left" src="assets/flowers/image%2816%29.jpg" alt="" aria-hidden="true">
+      <img class="curtain-panel curtain-panel-right" src="assets/flowers/image%2816%29.jpg" alt="" aria-hidden="true">
       <button class="curtain-plaque" type="button">
         <svg class="curtain-emblem" viewBox="0 0 64 64" aria-hidden="true">
           <path d="M32 6c3 13 9 19 22 22-13 3-19 9-22 22C29 37 23 31 10 28 23 25 29 19 32 6Z" fill="currentColor"/>
@@ -108,7 +106,7 @@ function initCurtain(cover) {
       window.startPetals?.();
     };
     if (reduced) finish();
-    else window.setTimeout(finish, 1850);
+    else window.setTimeout(finish, 3250);
   });
 }
 

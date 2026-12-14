@@ -1,8 +1,14 @@
 #hero { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:max(1rem,env(safe-area-inset-top)) 1.1rem max(1rem,env(safe-area-inset-bottom)); }
 #hero > .hero-floral-frame { position:absolute;z-index:0;inset:0;width:100%;pointer-events:none;overflow:hidden; }
-.hero-flower-corner { position:absolute;top:0;width:clamp(8rem,24vw,11rem);max-height:clamp(170px,22vh,200px);object-fit:contain;object-position:top;filter:drop-shadow(0 2px 3px rgba(74,66,47,.12)); }
-.hero-flower-corner.left { left:0; }
-.hero-flower-corner.right { right:0;transform:scaleX(-1); }
+.hero-flower-corner {
+  position:absolute;top:0;width:clamp(8rem,24vw,11rem);height:clamp(150px,22vh,190px);
+  object-fit:cover;object-position:center 38%;
+  -webkit-mask-image:radial-gradient(ellipse 48% 50% at 50% 40%,#000 40%,rgba(0,0,0,.84) 62%,transparent 100%);
+  mask-image:radial-gradient(ellipse 48% 50% at 50% 40%,#000 40%,rgba(0,0,0,.84) 62%,transparent 100%);
+  filter:drop-shadow(0 2px 3px rgba(74,66,47,.12));
+}
+.hero-flower-corner.left { left:0;transform:scale(1.28);transform-origin:top left; }
+.hero-flower-corner.right { right:0;transform:scale(1.28);transform-origin:top right; }
 .hero-floral-spacer { flex:0 0 auto;width:1px;height:clamp(125px,20vh,170px);margin:0 auto .25rem; }
 .bismillah { margin:.15rem 0; font-family:var(--font-arabic); direction:rtl; font-size:clamp(1.35rem,6vw,1.9rem); line-height:1.55; color:var(--gold);text-shadow:0 1px 0 #fff1a8,0 2px 6px rgba(74,42,48,.12); }
 .blessing,.invite-line { font-size:clamp(.75rem,2.5vw,.9rem); letter-spacing:.04em; line-height:1.55; }
@@ -55,7 +61,17 @@
 }
 .couple-heart::before { right:calc(100% + .55rem); }
 .couple-heart::after { left:calc(100% + .55rem);transform:rotate(180deg); }
-.down-arrow { margin-top:.6rem; width:44px; height:44px; border:0; background:transparent; color:var(--wine); animation:arrowBounce 1.8s ease-in-out infinite; }
+.down-arrow {
+  margin-top:.6rem;width:44px;height:44px;border:1px solid #c5aa6b;border-radius:50%;
+  background:linear-gradient(145deg,#4c684b,#304533);color:#fff8e8;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 8px rgba(45,59,39,.2);
+  animation:arrowBounce 1.8s ease-in-out infinite;
+  transition:filter .22s ease,box-shadow .22s ease;
+}
+@media (hover:hover) {
+  .down-arrow:hover { filter:brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 5px 12px rgba(45,59,39,.27); }
+}
+.down-arrow:active { filter:brightness(.94); }
 .saved-scroll { max-width:390px; margin-inline:auto; }
 .date-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.6rem; margin:1.2rem auto; max-width:330px; }
 .date-box { background:var(--paper); border:1px solid rgba(201,162,75,.5); border-radius:10px; padding:.7rem; }
@@ -67,7 +83,7 @@
 .guest-notes p { margin:0; padding:.75rem 1rem; border:1px solid rgba(201,162,75,.42); border-radius:12px; background:rgba(255,250,244,.72); font-size:.76rem; line-height:1.55; }
 .event-description { max-width:260px; min-height:2.8em; color:var(--ink); font-size:.72rem; line-height:1.45; }
 .map-card { display:block; width:min(100%,390px); height:220px; margin:1.2rem auto; border:1px solid var(--gold); border-radius:18px; overflow:hidden; background:var(--blush); }
-.map-card svg { width:100%; height:100%; }
+.map-card img { display:block;width:100%;height:100%;object-fit:cover; }
 .address-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; }
 .venue-address { max-width:360px; margin:.8rem auto; line-height:1.7; }
 .toast { position:fixed; z-index:1100; left:50%; bottom:calc(5rem + env(safe-area-inset-bottom)); transform:translate(-50%,20px); opacity:0; padding:.7rem 1rem; border-radius:999px; background:var(--ink); color:white; transition:transform .25s,opacity .25s; }
@@ -106,7 +122,7 @@
 .saved-scroll .gold-rod { height:13px;border-radius:999px;background:linear-gradient(#d7c18e,var(--gold),#8d6828); }
 @media (max-width:600px) {
   #hero { justify-content:center; padding-inline:1rem; }
-  .hero-flower-corner { max-height:min(160px,20vh); }
+  .hero-flower-corner { height:min(160px,20vh); }
   .formal-intro { font-size:.82rem; }
   .couple-names { gap:.12rem;padding:.45rem .25rem; font-size:clamp(1.9rem,8vw,3rem); }
   .couple-heart { width:clamp(7.5rem,38vw,9rem);height:4.7rem; }
@@ -122,6 +138,9 @@
   .date-box span { font-size:.68rem; }
   .saved-scroll { width:100%; }
   .map-card { height:190px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .down-arrow { transition-duration:.01ms!important; }
 }
 @keyframes arrowBounce { 50%{transform:translateY(7px)} }
 @media (max-height:640px) { #hero{justify-content:flex-start}.hero-floral-spacer{height:120px}.hero-flower-corner{max-height:120px}.down-arrow{display:none} }

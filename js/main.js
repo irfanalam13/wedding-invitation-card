@@ -15,8 +15,8 @@ function render() {
       <span class="hero-curtain-left"></span><span class="hero-curtain-right"></span>
     </div>
     <div class="hero-floral-frame" aria-hidden="true">
-      <img class="hero-flower-corner left" src="assets/flowers/hero-flower-corner.svg" alt="" width="220" height="270" decoding="async">
-      <img class="hero-flower-corner right" src="assets/flowers/hero-flower-corner.svg" alt="" width="220" height="270" decoding="async">
+      <img class="hero-flower-corner left" src="assets/flowers/images%20%285%29.jpeg" alt="" width="554" height="554" decoding="async">
+      <img class="hero-flower-corner right" src="assets/flowers/images%20%282%29.jpeg" alt="" width="387" height="516" decoding="async">
     </div>
     <div class="hero-floral-spacer" aria-hidden="true"></div>
     <p class="guest-greeting reveal" hidden></p><p class="bismillah reveal" lang="ar" dir="rtl"></p><p class="formal-intro reveal"></p><p class="blessing reveal"></p>
@@ -150,7 +150,7 @@ function renderLocation(strings) {
   const section=document.querySelector("#location"),nikah=INVITE.nikah||{};
   section.innerHTML=`<div class="section-shell reveal"><h2 id="location-heading"></h2><h3 class="venue-name"></h3><p class="venue-address"></p><p class="landmark" hidden></p>
     <a class="map-card" target="_blank" rel="noopener noreferrer" aria-label="Open venue in Google Maps">
-      <svg viewBox="0 0 390 220" aria-hidden="true"><rect width="390" height="220" fill="#f6dcd5"/><path d="M0 60C100 20 190 100 390 40M20 180C120 120 250 210 370 150" fill="none" stroke="#fffaf4" stroke-width="18"/><path class="route" d="M55 170 C120 130 170 170 245 100 S310 90 335 55" fill="none" stroke="#c9a24b" stroke-width="4"/><g class="pin"><path d="M335 28a20 20 0 0 1 20 20c0 20-20 38-20 38s-20-18-20-38a20 20 0 0 1 20-20z" fill="#6e1f2f"/><circle cx="335" cy="48" r="7" fill="#fffaf4"/></g></svg>
+      <img src="assets/photos/image.png" alt="Map showing Sitapur, Laxmipur Patari, and nearby villages" width="665" height="482" loading="lazy" decoding="async">
     </a><div class="address-actions"><a class="site-button direction-link" target="_blank" rel="noopener noreferrer"></a><button class="site-button copy-address"></button></div><div class="guest-notes"><p class="contact-note"></p></div><div class="toast" role="status" aria-live="polite"></div></div>`;
   section.querySelector("h2").textContent=strings.location;section.querySelector(".venue-name").textContent=nikah.venueName||"";section.querySelector(".venue-address").textContent=nikah.address||"";section.querySelector(".landmark").textContent=nikah.landmark||"";
   const phoneNumbers=INVITE.contact?.phoneNumbers||[];

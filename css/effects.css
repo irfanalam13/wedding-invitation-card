@@ -12,13 +12,21 @@
 html[data-power="low"] .garland,html[data-power="low"] .parallax-group[data-speed=".6"],html[data-power="low"] .sparkle { display:none; }
 .flower-bloom { opacity:0;transform:scale(.3) rotate(-20deg);transition:transform 1s,opacity 1s; }
 .flower-bloom.in {opacity:1;transform:scale(1) rotate(0)}
-.route { stroke-dasharray:12 8;stroke-dashoffset:40;animation:routeDash 3s linear infinite}
-.pin { transform-origin:70% 80%;animation:pinBounce 1.8s ease-in-out infinite}
-@keyframes roseSway {to{transform:rotate(3deg)}} @keyframes sparkle {50%{opacity:.2;transform:scale(.5) rotate(45deg)}} @keyframes routeDash {to{stroke-dashoffset:0}} @keyframes pinBounce {50%{transform:translateY(-7px)}}
+@keyframes roseSway {to{transform:rotate(3deg)}} @keyframes sparkle {50%{opacity:.2;transform:scale(.5) rotate(45deg)}}
 .audio-controls { position:fixed;z-index:1201;top:max(.65rem,calc(env(safe-area-inset-top) + .4rem));right:max(.65rem,calc(env(safe-area-inset-right) + .4rem));display:grid;place-items:center;width:52px;height:52px;padding:3px;border:1px solid rgba(201,162,75,.65);border-radius:50%;background:rgba(255,250,244,.96);box-shadow:0 6px 22px rgba(74,42,48,.16); }
 .audio-controls[aria-label="Audio controls"] { transition:opacity .2s ease; }
 body:not(.opened) .audio-controls { visibility:hidden;opacity:0;pointer-events:none; }
-.audio-control { display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;background:var(--wine);color:var(--ivory);cursor:pointer; }
+.audio-control {
+  display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;
+  border:1px solid #c5aa6b;border-radius:50%;
+  background:linear-gradient(145deg,#4c684b,#304533);color:#fff8e8;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 5px rgba(37,52,36,.25);
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+@media (hover:hover) {
+  .audio-control:hover { transform:scale(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 10px rgba(37,52,36,.3);filter:brightness(1.06); }
+}
+.audio-control:active { transform:scale(.94);filter:brightness(.95); }
 .audio-control svg { width:20px;height:20px; }
 .audio-control .mute-slash { opacity:0; }
 .audio-control.is-muted .mute-slash { opacity:1; }
@@ -30,3 +38,6 @@ body:not(.opened) .audio-controls { visibility:hidden;opacity:0;pointer-events:n
 }
 html[dir="rtl"] .reveal { text-align:right; }
 html[dir="rtl"] .couple-names,html[dir="rtl"] .address-actions { flex-direction:row-reverse; }
+@media (prefers-reduced-motion:reduce) {
+  .audio-control { transition-duration:.01ms!important; }
+}
