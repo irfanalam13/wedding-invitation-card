@@ -12,18 +12,8 @@
 .carousel-dot { width:44px;height:44px;border:0;background:transparent;position:relative;cursor:pointer; }
 .carousel-dot::after { content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:rgba(74,42,48,.35);left:18px;top:18px; }
 .carousel-dot.active::after { width:12px;height:12px;left:16px;top:16px;background:var(--gold); }
-.story-carousel figure { width:100%;height:100%;margin:0;display:flex;flex-direction:column; }
-.story-carousel img { width:100%;height:calc(100% - 48px);aspect-ratio:3/4;object-fit:cover;border:2px solid var(--gold);border-radius:16px;background:var(--blush); }
-.story-carousel figcaption { height:48px;display:grid;place-items:center;font-size:.8rem; }
-.story-simple { display:grid;gap:.7rem }
-.story-simple img { width:100%;aspect-ratio:3/4;object-fit:cover;border:2px solid var(--gold);border-radius:16px }
-.lightbox { position:fixed;inset:0;z-index:1300;background:rgba(25,10,14,.92);display:grid;place-items:center;padding:4.5rem 1rem 2rem;touch-action:pan-y }
-.lightbox[hidden] { display:none }
-.lightbox img { max-width:100%;max-height:75vh;object-fit:contain;border-radius:12px }
-.lightbox-close { position:absolute;right:1rem;top:max(1rem,env(safe-area-inset-top));width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;background:var(--ivory);color:var(--ink);cursor:pointer }
 @keyframes iconFloat {50%{transform:translateY(-5px)}}
 @media (max-width:600px) {
   .carousel { height:350px; perspective:850px; }
   .carousel-card { inset:12px 6%;padding:.85rem; }
-  .story-carousel img { max-height:285px; }
 }

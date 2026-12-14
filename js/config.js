@@ -1,84 +1,93 @@
 const INVITE = Object.freeze({
   language: "en",
-  theme: "rose-wine",
-  opening: "book",
+  theme: "emerald-gold",
+  opening: "curtain",
   developedBy: "Irfan Alam bin Nesarul Haque",
-  monogram: "AZ",
+  monogram: "WS",
   formalIntro: "We request the honour of your presence",
-  dressGuide: "Formal attire in wine, gold, emerald or ivory",
-  transport: "Complimentary guest shuttles depart from the Grand Hotel lobby at 3:45 PM.",
-  accommodation: "Guest rooms are available at The Grand Hotel; quote “Ayaan & Zara” when booking.",
-  mealNote: "A celebratory vegetarian and halal menu will be served.",
   contact: {
-    whatsapp: "9779800000000",
-    name: "Ayaan & Zara Family"
+    name: "Haji Mohammad Abdullah and Maulana Mohammad Isa Miftahi",
+    phoneNumbers: ["9805953515", "9804711663"]
   },
   bismillahText: "بسم الله الرحمن الرحيم",
   blessingLine: "Together with their families",
-  inviteLine: "joyfully invite you to celebrate their marriage",
-  closingLine: "With love and gratitude",
-  familyNames: "The Ahmed & Khan Families",
+  inviteLine: "joyfully invite you to their wedding celebration",
+  closingLine: "With prayers and best wishes",
+  familyNames: "The families of Shabina Khatun and Mohammad Waliullah Nomani",
   couple: {
-    groom: { name: "Ayaan Khan", fatherName: "Son of Mr. Imran Khan", motherName: "and Mrs. Sana Khan" },
-    bride: { name: "Zara Ahmed", fatherName: "Daughter of Mr. Farhan Ahmed", motherName: "and Mrs. Hira Ahmed" }
+    groom: {
+      name: "Mohammad Waliullah Nomani",
+      fatherName: "Son of Maulana Mohammad Tafazzul Hussain Miftahi",
+      motherName: "",
+      familyAddress: "Dakneshwari Municipality–5, Pato Bazaar, Saptari, Nepal"
+    },
+    bride: {
+      name: "Shabina Khatun",
+      fatherName: "Daughter of Hafiz Mohammad Mustafa Miyan",
+      motherName: "",
+      familyAddress: "Laxmipur Patari Rural Municipality–6, Sitapur, Siraha, Nepal"
+    }
   },
   nikah: {
-    dateISO: "2027-03-20T16:30:00+05:45",
-    timeLabel: "4:30 PM",
-    venueName: "The Rosewood Garden",
-    address: "123 Celebration Avenue, Kathmandu, Nepal",
-    landmark: "The lake-facing garden entrance",
-    mapsUrl: "https://maps.google.com/?q=Kathmandu%20Nepal"
+    dateISO: "2026-12-19T13:30:00+05:45",
+    timeLabel: "1:30 PM",
+    venueName: "Bride's family residence",
+    address: "Sitapur, Laxmipur Patari Rural Municipality–6, Siraha, Nepal",
+    landmark: "",
+    mapsUrl: "https://maps.google.com/?q=Sitapur%2C+Laxmipur+Patari-6%2C+Siraha%2C+Nepal"
   },
   events: [
-    { id:"mehndi", name:"Mehndi", dateLabel:"18 March 2027", timeLabel:"6:00 PM", place:"Ahmed Residence", dressCode:"Ivory & Gold", colorHex:"#c9a24b", icon:"mehndi", description:"An evening of music, henna and family blessings.", enabled:true },
-    { id:"mayun", name:"Mayun", dateLabel:"19 March 2027", timeLabel:"11:00 AM", place:"The Khan Courtyard", dressCode:"Sunflower Yellow", colorHex:"#e7b54a", icon:"mayun", description:"A joyful traditional gathering beneath the courtyard canopy.", enabled:true },
-    { id:"nikah", name:"Nikah", dateLabel:"20 March 2027", timeLabel:"4:30 PM", place:"The Rosewood Garden", dressCode:"Formal Ivory & Wine", colorHex:"#6e1f2f", icon:"arch", description:"The ceremony, dua and exchange of vows.", enabled:true },
-    { id:"rukhsati", name:"Rukhsati", dateLabel:"20 March 2027", timeLabel:"8:30 PM", place:"The Rosewood Garden", dressCode:"Evening Elegance", colorHex:"#a86e75", icon:"bouquet", description:"A heartfelt farewell and evening celebration.", enabled:true }
+    { id:"milad", name:"Milad", dateLabel:"18 December 2026", timeLabel:"6:00 PM", place:"Sitapur, Siraha", colorHex:"#a88a4f", icon:"mehndi", description:"Milad gathering", enabled:true },
+    { id:"nikah", name:"Nikah", dateLabel:"19 December 2026", timeLabel:"1:30 PM", place:"Bride's family residence, Sitapur", colorHex:"#40583f", icon:"arch", description:"Nikah ceremony", enabled:true }
   ],
-  walima: { dateLabel:"21 March 2027", timeLabel:"7:00 PM", place:"The Grand Ballroom", dressCode:"Wine & Champagne", menu:"A celebratory halal and vegetarian dinner" },
+  walima: { dateLabel:"19 December 2026", timeLabel:"2:00 PM", place:"Sitapur, Siraha" },
   photos: [
-    { src:"assets/photos/photo-1.webp", caption:"The beginning of our story", alt:"Elegant wedding couple embracing outdoors" },
     { src:"assets/photos/photo-2.webp", caption:"Surrounded by family", alt:"Wedding celebration with family and flowers" },
     { src:"assets/photos/photo-3.webp", caption:"Joy in every detail", alt:"Elegant wedding table and floral decoration" },
     { src:"assets/photos/photo-4.webp", caption:"A promise for tomorrow", alt:"Romantic couple in warm sunset light" },
     { src:"assets/photos/photo-5.webp", caption:"With our favourite people", alt:"Wedding guests celebrating together" },
     { src:"assets/photos/photo-6.webp", caption:"The beginning of forever", alt:"Wedding rings and elegant white flowers" }
   ],
-  music: { mode:"file", src:"assets/music/wedding-demo-6min.mp3", youtubeUrl:"", loop:true }
+  music: { mode:"file", src:"assets/music/wedding-demo-6min.mpeg", youtubeUrl:"", loop:true }
 });
 
 const STRINGS = Object.freeze({
   en: {
-    dear:"Dear", rsvp:"Kindly Respond", rsvpIntro:"Please let the families know if you can join.",
-    attending:"Insha'Allah, I will attend", decline:"Sorry, I cannot attend", guestCount:"Number of guests",
-    decrease:"Decrease guest count", increase:"Increase guest count",
+    dear:"Dear",
+    scratchPrompt:"Scratch to reveal", scratchHint:"Scratch to reveal our wedding time",
+    scratchAria:"Scratch to reveal the wedding date and time", scratchRevealed:"Wedding date and time revealed",
+    scratchUnavailable:"Your wedding date and time are shown below.",
+    openingHint:"A celebration begins with a gentle touch",
     tapToOpen:"Tap to open", saveTheDate:"Save the Date", addToCalendar:"Add to calendar",
     downloadIcs:"Download .ics", getDirections:"Get directions", copyAddress:"Copy address",
     copied:"Address copied", married:"The celebration has begun",
-    festivities:"The Festivities", story:"Our Story", reception:"Walima",
+    festivities:"Wedding events", reception:"Dawat Pritibhoj",
     location:"Find Us", closing:"We can't wait to celebrate with you",
     previous:"Previous", next:"Next", close:"Close", loading:"Preparing your invitation"
   },
   ur: {
-    dear:"محترم", rsvp:"جواب سے نوازیں", rsvpIntro:"برائے مہربانی بتائیں کہ آپ جشن میں شرکت کر سکیں گے۔",
-    attending:"ان شاء اللہ، میں شرکت کروں گا/گی", decline:"معذرت، میں شرکت نہیں کر سکوں گا/گی", guestCount:"مہمانوں کی تعداد",
-    decrease:"مہمان کم کریں", increase:"مہمان بڑھائیں",
+    dear:"محترم",
+    scratchPrompt:"وقت دیکھنے کے لیے کھرچیں", scratchHint:"شادی کا وقت دیکھنے کے لیے کھرچیں",
+    scratchAria:"شادی کی تاریخ اور وقت دیکھنے کے لیے کھرچیں", scratchRevealed:"شادی کی تاریخ اور وقت ظاہر ہو گئے",
+    scratchUnavailable:"شادی کی تاریخ اور وقت نیچے دکھائے گئے ہیں۔",
+    openingHint:"ایک نرم لمس سے خوشی کی تقریب شروع ہوتی ہے",
     tapToOpen:"کھولنے کے لیے دبائیں", saveTheDate:"تاریخ محفوظ کریں", addToCalendar:"کیلنڈر میں شامل کریں",
     downloadIcs:"".concat(" .ics"), getDirections:"راستہ دیکھیں", copyAddress:"پتا کاپی کریں",
     copied:"پتا کاپی ہو گیا", married:"جشن شروع ہو چکا ہے",
-    festivities:"تقاریب", story:"ہماری کہانی", reception:"ولیمہ",
+    festivities:"تقاریب", reception:"Dawat Pritibhoj",
     location:"ہمیں تلاش کریں", closing:"آپ کے ساتھ خوشی منانے کے منتظر ہیں",
     previous:"پچھلا", next:"اگلا", close:"بند کریں", loading:"دعوت تیار ہو رہی ہے"
   },
   hi: {
-    dear:"प्रिय", rsvp:"कृपया जवाब दें", rsvpIntro:"कृपया बताएं कि आप उत्सव में शामिल हो पाएंगे।",
-    attending:"इंशाअल्लाह, मैं उपस्थित रहूँगा/रहूँगी", decline:"क्षमा करें, मैं उपस्थित नहीं रह सकूँगा/सकूँगी", guestCount:"मेहमानों की संख्या",
-    decrease:"मेहमान घटाएँ", increase:"मेहमान बढ़ाएँ",
+    dear:"प्रिय",
+    scratchPrompt:"देखने के लिए खुरचें", scratchHint:"शादी का समय देखने के लिए खुरचें",
+    scratchAria:"शादी की तारीख और समय देखने के लिए खुरचें", scratchRevealed:"शादी की तारीख और समय दिख गए",
+    scratchUnavailable:"शादी की तारीख और समय नीचे दिए गए हैं।",
+    openingHint:"एक कोमल स्पर्श से उत्सव की शुरुआत होती है",
     tapToOpen:"खोलने के लिए टैप करें", saveTheDate:"यह तारीख याद रखें", addToCalendar:"कैलेंडर में जोड़ें",
     downloadIcs:".ics डाउनलोड करें", getDirections:"दिशा-निर्देश", copyAddress:"पता कॉपी करें",
     copied:"पता कॉपी हो गया", married:"उत्सव शुरू हो चुका है",
-    festivities:"उत्सव", story:"हमारी कहानी", reception:"वलीमा",
+    festivities:"विवाह कार्यक्रम", reception:"दावत प्रीतिभोज",
     location:"हमारा स्थल", closing:"आपके साथ खुशी मनाने के इंतजार में",
     previous:"पिछला", next:"अगला", close:"बंद करें", loading:"निमंत्रण तैयार हो रहा है"
   }

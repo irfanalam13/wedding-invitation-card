@@ -1,5 +1,9 @@
 function initBook() {
   const cover = document.querySelector("#cover");
+  if (INVITE.opening === "curtain") {
+    initCurtain(cover);
+    return;
+  }
   if (INVITE.opening === "envelope") {
     initEnvelope(cover);
     return;
@@ -49,6 +53,62 @@ function initBook() {
   bookButton.addEventListener("click", openBook);
   bookButton.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openBook(); }
+  });
+}
+
+function initCurtain(cover) {
+  const language = new URLSearchParams(window.location.search).get("lang");
+  const strings = STRINGS[language] || STRINGS[INVITE.language] || STRINGS.en;
+  cover.innerHTML = `
+    <div class="curtain-stage" aria-label="Wedding invitation">
+      <div class="curtain-panel curtain-panel-left" aria-hidden="true"></div>
+      <div class="curtain-panel curtain-panel-right" aria-hidden="true"></div>
+      <img class="curtain-flower left" src="assets/flowers/edge.svg" alt="" aria-hidden="true">
+      <img class="curtain-flower right" src="assets/flowers/edge.svg" alt="" aria-hidden="true">
+      <button class="curtain-plaque" type="button">
+        <svg class="curtain-emblem" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 6c3 13 9 19 22 22-13 3-19 9-22 22C29 37 23 31 10 28 23 25 29 19 32 6Z" fill="currentColor"/>
+          <circle cx="32" cy="28" r="4" fill="#e3d9c7"/>
+        </svg>
+        <span class="curtain-instruction"></span>
+        <span class="curtain-rule" aria-hidden="true"></span>
+        <span class="curtain-couple"></span>
+        <span class="curtain-date"></span>
+      </button>
+      <p class="curtain-hint" aria-hidden="true"></p>
+    </div>`;
+  const plaque = cover.querySelector(".curtain-plaque");
+  plaque.setAttribute("aria-label", strings.tapToOpen);
+  cover.querySelector(".curtain-instruction").textContent = strings.tapToOpen;
+  cover.querySelector(".curtain-hint").textContent = strings.openingHint;
+  cover.querySelector(".curtain-couple").textContent =
+    `${INVITE.couple.groom.name} & ${INVITE.couple.bride.name}`;
+  const date = new Date(INVITE.nikah.dateISO);
+  cover.querySelector(".curtain-date").textContent = Number.isNaN(date.getTime())
+    ? ""
+    : new Intl.DateTimeFormat(INVITE.language, { day: "numeric", month: "long", year: "numeric" }).format(date);
+
+  let ready = false;
+  let opening = false;
+  document.addEventListener("invite:ready", () => { ready = true; });
+  plaque.addEventListener("click", () => {
+    if (!ready || opening) return;
+    opening = true;
+    window.Lighting?.enableOrientation?.();
+    window.Lighting?.resume();
+    window.startMusic?.();
+    document.body.classList.add("opened");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    cover.classList.add("curtain-opening");
+    const finish = () => {
+      cover.style.display = "none";
+      document.body.style.overflow = "auto";
+      window.scrollTo({ top: 0, behavior: "auto" });
+      document.dispatchEvent(new CustomEvent("invite:opened"));
+      window.startPetals?.();
+    };
+    if (reduced) finish();
+    else window.setTimeout(finish, 1850);
   });
 }
 

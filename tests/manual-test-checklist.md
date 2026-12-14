@@ -5,7 +5,8 @@
 - [ ] Page loads from a static server without console errors.
 - [ ] Loader times out rather than freezing.
 - [ ] Missing photo or music does not block opening.
-- [ ] Tap or press Enter/Space on the book to open it.
+- [ ] Tap or press Enter/Space on the curtain plaque to slide open the invitation.
+- [ ] Curtain panels fully slide away before the homepage appears.
 - [ ] Cover opens once and scrolling returns.
 
 ## Invitation content
@@ -13,8 +14,9 @@
 - [ ] Long names wrap at 320 px.
 - [ ] The 360 x 640 hero remains visible.
 - [ ] Bismillah renders RTL.
-- [ ] Save-the-date remains readable before the tassel is pulled.
-- [ ] Dragging 20 px springs back; dragging 50 px opens.
+- [ ] Homepage displays floral borders on both sides.
+- [ ] Our Story and RSVP sections are absent.
+- [ ] Save-the-date is covered until scratched and reveals on pointer or keyboard input.
 - [ ] Countdown and past-date state are correct.
 
 ## Interactions

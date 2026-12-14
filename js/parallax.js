@@ -1,44 +1,8 @@
-function initParallax() {
-  const lowPower = document.documentElement.dataset.power === "low";
-  const isMobile = document.documentElement.dataset.device === "mobile";
-  if (isMobile) initMobileDepth();
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const layer = document.createElement("div");
-  layer.className = "parallax-layer"; layer.setAttribute("aria-hidden","true");
-  [0.2,0.4,0.6].forEach((speed, groupIndex) => {
-    if (lowPower && groupIndex === 2) return;
-    const group = document.createElement("div");
-    group.className = "parallax-group"; group.dataset.speed = String(speed);
-    group.innerHTML = '<i class="parallax-rose left"></i><i class="parallax-rose right"></i><i class="parallax-rose bottom"></i>';
-    layer.appendChild(group);
-  });
-  document.body.appendChild(layer);
-  let velocity = 0;
-  let frame = null;
-  let lastY = window.scrollY;
-  const groups = [...layer.querySelectorAll(".parallax-group")];
-  const garlands = [...document.querySelectorAll(".garland-string")];
-  const animate = () => {
-    const y = window.scrollY;
-    groups.forEach((group) => { group.style.transform = `translate3d(0,${y * Number(group.dataset.speed) * -0.12}px,0)`; });
-    if (!lowPower) garlands.forEach((string) => { string.style.transform = `rotate(${Math.max(-8,Math.min(8,velocity * 0.08))}deg)`; });
-    velocity *= 0.82;
-    if (Math.abs(velocity) > 0.1 || y !== lastY) frame = requestAnimationFrame(animate);
-    else frame = null;
-  };
-  const onScroll = () => {
-    const y = window.scrollY;
-    velocity = y - lastY; lastY = y;
-    if (!frame) frame = requestAnimationFrame(animate);
-  };
-  window.addEventListener("scroll",onScroll,{passive:true});
-}
-
 function initMobileDepth() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const sections = [...document.querySelectorAll("body > section:not(#loader):not(#cover)")];
   const targets = sections.map((section) => {
-    const target = section.querySelector(".section-shell") || section.querySelector(".arch-frame");
+    const target = section.querySelector(".section-shell") || section.querySelector(".hero-floral-centerpiece");
     target?.classList.add("mobile-depth");
     return { section, target };
   }).filter(({ target }) => target);

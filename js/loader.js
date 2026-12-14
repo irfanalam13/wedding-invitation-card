@@ -14,10 +14,8 @@ function initLoader() {
   const bar = loader.querySelector(".loader-progress span");
   const progress = loader.querySelector(".loader-progress");
   let complete = false;
-  const heroPhoto = INVITE.photos?.[0]?.src;
   const tasks = [
-    Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1800))]),
-    heroPhoto ? loadImage(heroPhoto) : Promise.resolve()
+    Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1800))])
   ];
   let done = 0;
   const update = () => {
@@ -38,10 +36,12 @@ function initLoader() {
         loader.style.display = "none";
         const cover = document.querySelector("#cover");
         cover.style.display = "grid";
-        const hint = document.createElement("div");
-        hint.className = "tap-hint";
-        hint.textContent = strings.tapToOpen;
-        cover.appendChild(hint);
+        if (!cover.querySelector(".curtain-hint")) {
+          const hint = document.createElement("div");
+          hint.className = "tap-hint";
+          hint.textContent = strings.tapToOpen;
+          cover.appendChild(hint);
+        }
         window.__inviteReady = true;
         document.dispatchEvent(new CustomEvent("invite:ready"));
       }, 500);
@@ -49,13 +49,4 @@ function initLoader() {
   };
   setTimeout(finish, 8000);
   Promise.allSettled(tasks).then(finish);
-}
-
-function loadImage(src) {
-  return new Promise((resolve) => {
-    const image = new Image();
-    image.onload = () => resolve();
-    image.onerror = () => resolve();
-    image.src = src;
-  });
 }
