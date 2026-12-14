@@ -10,8 +10,8 @@ const INVITE = Object.freeze({
     phoneNumbers: ["9805953515", "9804711663"]
   },
   bismillahText: "بسم الله الرحمن الرحيم",
-  blessingLine: "Together with their families",
-  inviteLine: "joyfully invite you to their wedding celebration",
+  blessingLine: "Please grace the occasion with your presence and blessings",
+  inviteLine: "joyfully invite you to our wedding celebration",
   closingLine: "With prayers and best wishes",
   familyNames: "The families of Shabina Khatun and Mohammad Waliullah Nomani",
   couple: {

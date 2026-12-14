@@ -15,7 +15,6 @@
   .section-shell.mobile-depth.is-in-view .carousel { transform:translateZ(12px);transform-style:preserve-3d; }
   .section-shell.mobile-depth.is-in-view .carousel-card.is-active .event-icon { animation:iconFloat 3.8s ease-in-out infinite; }
   .section-shell.mobile-depth.is-in-view .reception-card { transform:perspective(950px) rotateX(var(--scroll-tilt,0deg)) rotateY(1.2deg) translateZ(12px);transform-style:preserve-3d; }
-  .hero-floral-centerpiece.mobile-depth.is-in-view { transform:perspective(950px) rotateX(var(--scroll-tilt,0deg)) rotateY(-1deg);transform-style:preserve-3d;transition:transform 180ms ease-out; }
   .reception-card { position:relative;overflow:hidden;isolation:isolate;box-shadow:0 12px 30px rgba(74,42,48,.2); }
   .reception-card::before { content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.13) 49%,transparent 68%);transform:translateX(-110%); }
   .section-shell.mobile-depth.is-in-view .reception-card::before { animation:mobileCardSheen 1.25s .1s ease-out both; }
@@ -30,15 +29,12 @@
   .mat-gold { animation:none; }
   .lightbox { padding:calc(3.75rem + env(safe-area-inset-top)) .75rem calc(1rem + env(safe-area-inset-bottom)); }
   .lightbox img { max-width:min(100%,600px);max-height:calc(100svh - 6rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
-  .audio-controls { bottom:max(.5rem,env(safe-area-inset-bottom)); }
   .toast { bottom:calc(4.5rem + env(safe-area-inset-bottom)); }
   .scratch-card { width:min(88vw,330px); }
   .scratch-reveal { padding:2.5rem 2rem 1.7rem; }
 }
 
 @media (max-width:360px) {
-  .audio-controls { gap:.25rem;padding:.25rem; }
-  .music-volume { min-width:46px;width:62px; }
   .carousel { height:330px; }
   .carousel-card { inset-inline:5%;padding:.7rem; }
   .event-description { min-height:2.2em; }
@@ -48,7 +44,7 @@
 @media (prefers-reduced-motion:reduce) {
   .book,.envelope { animation:none!important; }
   .parallax-layer { display:none; }
-  .section-shell.mobile-depth.is-in-view,.hero-floral-centerpiece.mobile-depth.is-in-view { transform:none; }
+  .section-shell.mobile-depth.is-in-view { transform:none; }
   .section-shell.mobile-depth.is-in-view > h2,.section-shell.mobile-depth.is-in-view .carousel { transform:none; }
   .section-shell.mobile-depth.is-in-view .reception-card { transform:none; }
   .reception-card::before { animation:none!important; }

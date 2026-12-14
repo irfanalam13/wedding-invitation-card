@@ -13,13 +13,19 @@ function render() {
   document.querySelector("#hero").innerHTML = `
     <div class="hero-drapes" aria-hidden="true">
       <span class="hero-curtain-left"></span><span class="hero-curtain-right"></span>
-      <img class="hero-flower-border left" src="assets/flowers/edge.svg" alt="" width="64" height="680">
-      <img class="hero-flower-border right" src="assets/flowers/edge.svg" alt="" width="64" height="680">
     </div>
-    <img class="hero-floral-centerpiece reveal" src="assets/flowers/heart-bouquet.svg" alt="" aria-hidden="true" width="440" height="180" decoding="async">
+    <div class="hero-floral-frame" aria-hidden="true">
+      <img class="hero-flower-corner left" src="assets/flowers/hero-flower-corner.svg" alt="" width="220" height="270" decoding="async">
+      <img class="hero-flower-corner right" src="assets/flowers/hero-flower-corner.svg" alt="" width="220" height="270" decoding="async">
+    </div>
+    <div class="hero-floral-spacer" aria-hidden="true"></div>
     <p class="guest-greeting reveal" hidden></p><p class="bismillah reveal" lang="ar" dir="rtl"></p><p class="formal-intro reveal"></p><p class="blessing reveal"></p>
-    <div class="couple-names"><span id="gname"></span><span class="couple-heart" aria-hidden="true">❤️</span><span id="bname"></span></div>
-    <p class="family-name reveal" id="gparents"></p><p class="family-name reveal" id="bparents"></p>
+    <div class="couple-names"><span id="gname"></span><span class="couple-heart" role="img" aria-label="Shadi Mubarak, hamro"><svg class="couple-heart-art" viewBox="0 0 180 132" aria-hidden="true"><defs><path id="shadi-mubarak-arc" d="M24 39Q90-5 156 39"/></defs><text class="heart-caption"><textPath href="#shadi-mubarak-arc" startOffset="50%" text-anchor="middle">Shadi Mubarak</textPath></text><path class="heart-outline" d="M90 116C72 99 32 74 32 51c0-15 12-25 27-25 13 0 24 8 31 21 7-13 18-21 31-21 15 0 27 10 27 25 0 23-40 48-58 65Z"/><path class="heart-inner" d="M90 97C78 86 55 71 55 59c0-8 7-14 16-14 8 0 15 5 19 12 4-7 11-12 19-12 9 0 16 6 16 14 0 12-23 27-35 38Z"/><text class="heart-word" x="90" y="76" text-anchor="middle">hamro</text></svg></span><span id="bname"></span></div>
+    <div class="family-details">
+      <p class="family-name reveal" id="gparents"></p>
+      <span class="family-separator" aria-hidden="true">❦</span>
+      <p class="family-name reveal" id="bparents"></p>
+    </div>
     <p class="invite-line reveal"></p><button class="down-arrow" aria-label="Scroll down" onclick="document.querySelector('#save-date').scrollIntoView()">&#8595;</button>`;
   document.querySelector("#hero .bismillah").textContent = INVITE.bismillahText;
   if (guestName) {
@@ -30,16 +36,8 @@ function render() {
   document.querySelector("#hero .formal-intro").textContent = INVITE.formalIntro;
   document.querySelector("#hero .blessing").textContent = INVITE.blessingLine;
   document.querySelector("#hero .invite-line").textContent = INVITE.inviteLine;
-  document.querySelector("#gparents").textContent = [
-    INVITE.couple.groom.fatherName,
-    INVITE.couple.groom.motherName,
-    INVITE.couple.groom.familyAddress
-  ].filter(Boolean).join(" · ");
-  document.querySelector("#bparents").textContent = [
-    INVITE.couple.bride.fatherName,
-    INVITE.couple.bride.motherName,
-    INVITE.couple.bride.familyAddress
-  ].filter(Boolean).join(" · ");
+  renderFamilyDetails("#gparents", "Groom's family", INVITE.couple.groom);
+  renderFamilyDetails("#bparents", "Bride's family", INVITE.couple.bride);
   const date = new Date(INVITE.nikah.dateISO);
   const dateLabel = Number.isNaN(date.getTime()) ? "" : new Intl.DateTimeFormat(INVITE.language,{day:"numeric",month:"long",year:"numeric"}).format(date);
   const weekdayLabel = Number.isNaN(date.getTime()) ? "" : new Intl.DateTimeFormat(INVITE.language,{weekday:"long"}).format(date);
@@ -87,6 +85,23 @@ function render() {
     fitCoupleNames();
   });
   window.addEventListener("resize",fitCoupleNames,{passive:true});
+}
+
+function renderFamilyDetails(selector, label, family) {
+  const container = document.querySelector(selector);
+  const familyLabel = document.createElement("span");
+  familyLabel.className = "family-label";
+  familyLabel.textContent = label;
+
+  const parentNames = document.createElement("span");
+  parentNames.className = "family-parent";
+  parentNames.textContent = [family.fatherName, family.motherName].filter(Boolean).join(" · ");
+
+  const address = document.createElement("span");
+  address.className = "family-address";
+  address.textContent = family.familyAddress;
+
+  container.replaceChildren(familyLabel, parentNames, address);
 }
 
 function renderFestivities(strings) {
@@ -180,13 +195,12 @@ function fitCoupleNames() {
   const row = document.querySelector(".couple-names");
   if (!row) return;
   const maxWidth = row.clientWidth - 8;
-  [...row.children].filter((child) => !child.classList.contains("couple-heart")).forEach((name) => {
-    name.style.fontSize = "";
-    const width = name.getBoundingClientRect().width;
-    if (width > maxWidth) {
-      name.style.fontSize = `${Number.parseFloat(getComputedStyle(name).fontSize) * maxWidth / width}px`;
-    }
-  });
+  const names = [...row.children].filter((child) => !child.classList.contains("couple-heart"));
+  names.forEach((name) => { name.style.fontSize = ""; });
+  const widestName = Math.max(...names.map((name) => name.getBoundingClientRect().width));
+  if (widestName <= maxWidth) return;
+  const fontSize = Number.parseFloat(getComputedStyle(names[0]).fontSize) * maxWidth / widestName;
+  names.forEach((name) => { name.style.fontSize = `${fontSize}px`; });
 }
 
 function validateInvite() {

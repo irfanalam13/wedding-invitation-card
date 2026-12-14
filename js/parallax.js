@@ -2,7 +2,7 @@ function initMobileDepth() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const sections = [...document.querySelectorAll("body > section:not(#loader):not(#cover)")];
   const targets = sections.map((section) => {
-    const target = section.querySelector(".section-shell") || section.querySelector(".hero-floral-centerpiece");
+    const target = section.querySelector(".section-shell");
     target?.classList.add("mobile-depth");
     return { section, target };
   }).filter(({ target }) => target);

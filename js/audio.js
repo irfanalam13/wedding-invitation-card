@@ -8,26 +8,15 @@ function initAudio() {
     document.body.appendChild(button);return;
   }
   if(!data.src)return;
-  let audio=null,playing=false,wasPlaying=false,muted=false;
-  let mutedVolume=40;
+  let audio=null,playing=false,starting=false,wasPlaying=false,muted=false;
+  const defaultVolume=.4;
   const controls=document.createElement("div");
   controls.className="audio-controls";
   controls.setAttribute("role","group");
   controls.setAttribute("aria-label","Audio controls");
-  const button=document.createElement("button");
-  button.type="button";button.className="audio-control music-button";button.setAttribute("aria-pressed","false");
-  button.setAttribute("aria-label","Play music");button.title="Play music";
-  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
-  controls.appendChild(button);
-  const volume=document.createElement("input");
-  volume.type="range";volume.min="0";volume.max="100";volume.value="40";
-  volume.className="music-volume";volume.setAttribute("aria-label","Music volume");volume.setAttribute("title","Music volume");
-  controls.appendChild(volume);
   const muteButton=document.createElement("button");
   muteButton.type="button";muteButton.className="audio-control mute-button";
   muteButton.setAttribute("aria-pressed","false");
-  muteButton.setAttribute("aria-label","Mute music");
-  muteButton.title="Mute music";
   muteButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4 4 0 0 0-2-3.46v6.92a4 4 0 0 0 2-3.46z" fill="currentColor"/><path class="mute-slash" d="m17 8 5 8m0-8-5 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
   controls.appendChild(muteButton);
   const status=document.createElement("span");
@@ -49,46 +38,44 @@ function initAudio() {
     });
   }return audio;};
   const updateControls=()=>{
-    button.setAttribute("aria-pressed",playing?"true":"false");
-    button.setAttribute("aria-label",playing?"Pause music":"Play music");
-    button.title=playing?"Pause music":"Play music";
-    button.innerHTML=playing
-      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor"/></svg>'
-      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+    const label=playing?(muted?"Unmute music":"Mute music"):starting?"Starting music":"Start music";
     muteButton.setAttribute("aria-pressed",muted?"true":"false");
-    muteButton.setAttribute("aria-label",muted?"Unmute music":"Mute music");
-    muteButton.title=muted?"Unmute music":"Mute music";
+    muteButton.setAttribute("aria-label",label);
+    muteButton.title=label;
     muteButton.classList.toggle("is-muted",muted);
   };
   window.startMusic=async()=>{
     const track=ensure();
-    if(playing)return;
+    if(playing||starting)return;
+    starting=true;
+    updateControls();
     try{
-      await track.play();playing=true;wasPlaying=true;
+      await track.play();playing=true;wasPlaying=true;starting=false;
       status.textContent="";
       updateControls();
       const start=performance.now();
-      const ramp=(now)=>{const amount=Math.min((now-start)/3000,1);track.volume=muted?0:amount*(Number(volume.value)/100);if(amount<1)requestAnimationFrame(ramp);};
+      const ramp=(now)=>{const amount=Math.min((now-start)/3000,1);track.volume=muted?0:amount*defaultVolume;if(amount<1)requestAnimationFrame(ramp);};
       requestAnimationFrame(ramp);
-    }catch(error){playing=false;wasPlaying=false;status.textContent="Playback was blocked. Tap Play music to try again.";updateControls();}
+    }catch(error){playing=false;starting=false;wasPlaying=false;status.textContent="Music could not start automatically. Press the speaker button to retry.";updateControls();}
   };
   window.pauseMusic=()=>{
     if(!audio)return;
     audio.pause();playing=false;wasPlaying=false;
     updateControls();
   };
-  button.addEventListener("click",()=>playing?window.pauseMusic():window.startMusic());
-  volume.addEventListener("input",()=>{mutedVolume=Number(volume.value);if(audio&&!muted)audio.volume=mutedVolume/100;if(mutedVolume===0)muted=true;else if(muted)muted=false;updateControls();});
   muteButton.addEventListener("click",()=>{
+    if(!playing){void window.startMusic();return;}
     muted=!muted;
-    if(!muted&&Number(volume.value)===0)volume.value=String(mutedVolume||40);
     updateControls();
-    if(audio)audio.volume=muted?0:Number(volume.value)/100;
+    if(audio)audio.volume=muted?0:defaultVolume;
   });
   document.addEventListener("visibilitychange",()=>{
     if(!audio)return;
     if(document.hidden&&playing){audio.pause();}
     else if(!document.hidden&&wasPlaying)trackPlay();
   });
-  const trackPlay=async()=>{try{await ensure().play();playing=true;}catch(error){playing=false;}};
+  const trackPlay=async()=>{
+    try{await ensure().play();playing=true;status.textContent="";updateControls();}
+    catch(error){playing=false;status.textContent="Music could not resume. Press the speaker button to retry.";updateControls();}
+  };
 }

@@ -66,7 +66,7 @@ Open `tools/make-links.html` to generate and copy personalised links for a list 
 
 ## Demo background music
 
-The invitation includes `assets/music/wedding-demo-6min.mp3`, an original synthesized six-minute demo track. It starts only after the guest opens the invitation and loops while the page remains open. The player has a native loop plus an `ended` event fallback, so it restarts reliably after completion. Use the fixed **Mute/Unmute**, **Play/Pause**, and volume controls in the lower-right corner. Set `INVITE.music.mode` to `"none"` to disable music, `"file"` for the local track, or `"youtube"` for an external song link.
+The invitation includes `assets/music/wedding-demo-6min.mpeg`, an original synthesized six-minute demo track. It starts when the guest taps to open the invitation (a user gesture required by browsers) and loops while the page remains open. A fixed **Mute/Unmute** button appears in the upper-right corner. Set `INVITE.music.mode` to `"none"` to disable music, `"file"` for the local track, or `"youtube"` for an external song link.
 
 ## Accessibility and performance
 
