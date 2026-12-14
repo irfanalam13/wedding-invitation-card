@@ -116,7 +116,7 @@ body:not(.opened) .parallax-layer,body:not(.opened) .garland { display:none; }
 body::before,body::after {
   content:"";position:absolute;z-index:500;top:0;bottom:0;
   width:clamp(30px,8vw,64px);
-  background:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqb-PwB8tYD3DGXLe1bqpLSbm8HwJ1vpaVW6PUiqxJjA&s=10") center top/100% 210px repeat-y;
+  background:url("../assets/flowers/edge.svg") center top/100% 210px repeat-y;
   opacity:.82;pointer-events:none;
 }
 body::before { left:0; }
