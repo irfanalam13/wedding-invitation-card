@@ -108,7 +108,11 @@
   .formal-intro { font-size:.82rem; }
   .couple-names { gap:.12rem;padding:.45rem .25rem; font-size:clamp(1.9rem,8vw,3rem); }
   .couple-heart { width:clamp(7.5rem,38vw,9rem);height:4.7rem; }
-  .family-name { max-width:100%;padding:.5rem .7rem; }
+  .family-name {
+    max-width:100%;padding:.6rem 1.5rem;border:1px solid rgba(168,138,79,.42);
+    border-radius:12px;text-align:center;
+  }
+  .family-parent,.family-address { text-align:center;text-wrap:balance;overflow-wrap:anywhere; }
   .down-arrow { margin-top:.15rem; }
   .date-grid { grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem; }
   .date-box { padding:.55rem .25rem; }
